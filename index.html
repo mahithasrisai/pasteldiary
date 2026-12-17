@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Korean Pastel Diary 📔</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Nunito&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#fff1f7,#f6f2ff);
+  font-family:Nunito,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.diary{
+  width:92%;
+  max-width:420px;
+  background:#ffffffcc;
+  backdrop-filter:blur(10px);
+  border-radius:28px;
+  padding:20px;
+  box-shadow:0 25px 50px rgba(0,0,0,.15);
+}
+
+h1{
+  font-family:'Nanum Pen Script',cursive;
+  text-align:center;
+  font-size:34px;
+  color:#f29abf;
+  margin-bottom:6px;
+}
+
+.date{
+  text-align:center;
+  font-size:14px;
+  color:#777;
+  margin-bottom:12px;
+}
+
+textarea{
+  width:100%;
+  height:260px;
+  border:none;
+  outline:none;
+  resize:none;
+  border-radius:20px;
+  padding:15px;
+  font-size:15px;
+  line-height:1.6;
+  background:#fff7fb;
+  box-shadow:inset 0 0 10px rgba(0,0,0,.05);
+}
+
+.footer{
+  text-align:center;
+  font-size:13px;
+  color:#999;
+  margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="diary">
+  <h1>📔 My Pastel Diary</h1>
+  <div class="date" id="today"></div>
+
+  <textarea id="entry" placeholder="오늘의 하루는 어땠어?  
+(How was your day today?)"></textarea>
+
+  <div class="footer">Auto-saved 💗 Just write.</div>
+</div>
+
+<script>
+/* DATE */
+const today = new Date().toDateString();
+document.getElementById("today").innerText = today;
+
+/* DIARY SAVE */
+const key = "diary_" + today;
+const entry = document.getElementById("entry");
+
+entry.value = localStorage.getItem(key) || "";
+
+entry.addEventListener("input", () => {
+  localStorage.setItem(key, entry.value);
+});
+</script>
+
+</body>
+</html>
